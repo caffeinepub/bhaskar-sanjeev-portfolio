@@ -1,0 +1,27 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Update Services page pricing with new rates",
+  "requirements": [
+    {
+      "id": "REQ-20",
+      "summary": "Update Services page pricing section to display new rates: Logo Design at ₹1,000, Branding at ₹1,500, Poster Design at ₹1,000, and Social Media Design at ₹1,000",
+      "acceptanceCriteria": [
+        "Logo Design service card displays 'Starting at ₹1,000' in the pricing section",
+        "Branding service card displays 'Starting at ₹1,500' in the pricing section",
+        "Poster Design service card displays 'Starting at ₹1,000' in the pricing section",
+        "Social Media Design service card displays 'Starting at ₹1,000' in the pricing section",
+        "All pricing uses Indian Rupees (₹) currency symbol",
+        "Pricing format maintains the existing 'Starting at' structure",
+        "All four service cards on the Services page reflect the updated pricing"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Services.tsx",
+          "operation": "modify",
+          "description": "Update the pricing values in the services array within the Services component. Modify the Logo Design service pricing from its current value to 'Starting at ₹1,000', Branding service pricing to 'Starting at ₹1,500', Poster Design service pricing to 'Starting at ₹1,000', and Social Media Design service pricing to 'Starting at ₹1,000'. Ensure the pricing property for each service object in the array reflects these new values while maintaining the existing ServiceCard component structure and all other page sections unchanged."
+        }
+      ]
+    }
+  ]
+}

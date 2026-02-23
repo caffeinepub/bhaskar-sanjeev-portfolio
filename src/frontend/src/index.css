@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        --background: 0.145 0 0;
+        --foreground: 0.985 0 0;
+        --card: 0.205 0 0;
+        --card-foreground: 0.985 0 0;
+        --popover: 0.269 0 0;
+        --popover-foreground: 0.985 0 0;
+        --primary: 0.75 0.18 330;
+        --primary-foreground: 0.985 0 0;
+        --secondary: 0.65 0.22 280;
+        --secondary-foreground: 0.985 0 0;
+        --muted: 0.269 0 0;
+        --muted-foreground: 0.708 0 0;
+        --accent: 0.70 0.25 45;
+        --accent-foreground: 0.985 0 0;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.75 0.18 330;
+    }
+
+    .dark {
+        --background: 0.145 0 0;
+        --foreground: 0.985 0 0;
+        --card: 0.205 0 0;
+        --card-foreground: 0.985 0 0;
+        --popover: 0.269 0 0;
+        --popover-foreground: 0.985 0 0;
+        --primary: 0.75 0.18 330;
+        --primary-foreground: 0.985 0 0;
+        --secondary: 0.65 0.22 280;
+        --secondary-foreground: 0.985 0 0;
+        --muted: 0.269 0 0;
+        --muted-foreground: 0.708 0 0;
+        --accent: 0.70 0.25 45;
+        --accent-foreground: 0.985 0 0;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.75 0.18 330;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', 'Inter', sans-serif;
+    }
+}
+
+@layer components {
+    .glass-card {
+        background: oklch(var(--card) / 0.5);
+        backdrop-filter: blur(12px);
+        @apply border border-border rounded-xl;
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+    }
+
+    .nav-link {
+        color: oklch(var(--foreground) / 0.8);
+        @apply hover:text-foreground transition-colors relative;
+    }
+
+    .nav-link.active {
+        @apply text-primary font-medium;
+    }
+
+    .nav-link.active::after {
+        content: '';
+        @apply absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-accent;
+    }
+
+    .hover-lift {
+        @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+    }
+
+    .scroll-reveal {
+        @apply opacity-0 translate-y-8 transition-all duration-700;
+    }
+
+    .scroll-reveal.visible {
+        @apply opacity-100 translate-y-0;
+    }
+
+    .page-transition {
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .mobile-menu-slide {
+        animation: slideInRight 0.3s ease-out;
+    }
+
+    .hero-image {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .profile-image {
+        @apply shadow-2xl;
+        box-shadow: 0 25px 50px -12px oklch(var(--primary) / 0.25);
+    }
+
+    .skill-progress [role="progressbar"] {
+        transition: transform 1s ease-out;
+    }
+}
+
+@layer utilities {
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+        }
+        to {
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+    background: oklch(var(--primary) / 0.5);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--primary));
+}

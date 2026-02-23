@@ -1,0 +1,23 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-services-page-frontend-src-pages-services-tsx-pricing-section-to-display-logo-design-starting-at-1-000-branding-starting-at-1-500-poster-design-starting-at-1-000-and-social-media-design-starting-at-1-000",
+      "featureTitle": "Update the Services page (frontend/src/pages/Services.tsx) pricing section to display Logo Design starting at ₹1,000, Branding starting at ₹1,500, Poster Design starting at ₹1,000, and Social Media Design starting at ₹1,000",
+      "files": [
+        "frontend/src/pages/Services.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

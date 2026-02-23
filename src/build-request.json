@@ -1,0 +1,44 @@
+{
+  "kind": "build_request",
+  "title": "Update Services page pricing with new rates",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-20",
+      "text": "Update the Services page (frontend/src/pages/Services.tsx) pricing section to display Logo Design starting at ₹1,000, Branding starting at ₹1,500, Poster Design starting at ₹1,000, and Social Media Design starting at ₹1,000",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "put logo design starting at 1000 & branding starting at 1500 & Poster Design Starting at 1000 & Social Media Design Starting at 1000"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo Design service card displays 'Starting at ₹1,000' in the pricing section",
+        "Branding service card displays 'Starting at ₹1,500' in the pricing section",
+        "Poster Design service card displays 'Starting at ₹1,000' in the pricing section",
+        "Social Media Design service card displays 'Starting at ₹1,000' in the pricing section",
+        "All pricing uses Indian Rupees (₹) currency symbol",
+        "Pricing format maintains the existing 'Starting at' structure",
+        "All four service cards on the Services page reflect the updated pricing"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify the ServiceCard component structure or styling",
+    "Maintain the existing glassmorphism design system and dark theme",
+    "Keep all other Services page sections unchanged (features, design process, CTA)"
+  ],
+  "nonGoals": [
+    "Updating pricing on other pages like Home services preview",
+    "Adding new pricing tiers or packages",
+    "Modifying currency or pricing format beyond the specified values",
+    "Changing service descriptions or features"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
